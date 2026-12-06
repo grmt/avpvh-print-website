@@ -110,10 +110,8 @@ abstract class FormInputWithOptionsBase extends FormInputBase
                 function ($value, $key) use (&$all_ints) {
                     // is this a top-level key? ignore it
                     if (
-                        ! is_array($value)
-                        && ! is_int($key)
+                        ! is_int($key)
                         && $key !== ''
-                        && $key !== null
                     ) {
                         $all_ints = false;
                     }

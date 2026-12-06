@@ -528,8 +528,17 @@ function PmbPrintPage(avpvh_prwb_instance_vars, translations) {
         if(this.foogallery) {
             jQuery('img[data-src-fg]').each(function(arg1, arg2){
                 let el = jQuery(this);
-                el.attr('src', el.attr('data-src-fg'));
-                let src = el.attr('src');
+                let fgSrc = el.attr('data-src-fg');
+                if (typeof fgSrc === 'string') {
+                    try {
+                        let parsed = new URL(fgSrc, window.location.href);
+                        if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && /^https?:\/\//i.test(parsed.href)) {
+                            el.attr('src', parsed.href);
+                        }
+                    } catch (e) {
+                        // Ignore malformed image URL.
+                    }
+                }
             });
             setTimeout(
                 () =>{

@@ -584,10 +584,28 @@ function avpvh_prwb_change_image_quality(desired_image_quality, domain){
                 src_to_use = src_to_use.substring(0,index_of_last_slash + 1) + filename
                 break;
         }
-        element.setAttribute('src', src_to_use);
+        var safe_src = _avpvh_prwb_safe_img_src(src_to_use);
+        if (safe_src) {
+            element.setAttribute('src', safe_src);
+        }
         element.setAttribute('srcset-original', element.attributes['srcset'].value);
         element.removeAttribute('srcset');
     });
+}
+
+function _avpvh_prwb_safe_img_src(raw){
+    if(typeof raw !== 'string'){
+        return '';
+    }
+    try{
+        var parsed = new URL(raw, window.location.href);
+        if((parsed.protocol === 'https:' || parsed.protocol === 'http:') && /^https?:\/\//i.test(parsed.href)){
+            return parsed.href;
+        }
+    }catch(e){
+        return '';
+    }
+    return '';
 }
 
 /**
@@ -627,13 +645,19 @@ function avpvh_prwb_prevent_lazy_loading(){
     // Load Avada's lazy images (they took out images' "src" attribute and put it into "data-orig-src". Put it back.)
     jQuery('img[data-orig-src]').each(function(index,element){
         var jqelement = jQuery(this);
-        jqelement.attr('src',jqelement.attr('data-orig-src'));
-        jqelement.attr('srcset',jqelement.attr('data-orig-src'));
+        var orig_src = _avpvh_prwb_safe_img_src(jqelement.attr('data-orig-src'));
+        if(orig_src){
+            jqelement.attr('src', orig_src);
+            jqelement.attr('srcset', orig_src);
+        }
     });
     // Load siteground lazy-loaded images.
     jQuery('img[data-src]').each(function(index,element){
         var jqelement = jQuery(this);
-        jqelement.attr('src',jqelement.attr('data-src'));
+        var data_src = _avpvh_prwb_safe_img_src(jqelement.attr('data-src'));
+        if(data_src){
+            jqelement.attr('src', data_src);
+        }
         jqelement.attr('srcset',jqelement.attr('data-srcset'));
         jqelement.removeAttr('data-src');
         jqelement.removeAttr('data-srcset');
@@ -730,7 +754,7 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
             .replace('http://', '')
             .replace(avpvh_prwb_pro.domain, '')
             .replace(article_relative_slug,'') // if it's link to its own post, remove all that (e.g. so we can detect anchor links easier)
-            .replace('%', '-');
+            .replace(/%/g, '-');
         // See if it's really an anchor URL.
         if(relative_url[0] === '#'){
             url = relative_url;
@@ -741,7 +765,7 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
         // So, was it a anchor URL?
         if (url[0] === '#') {
             // If so, leave it alone, so long as it points to something.
-            var selector = '#' + url.substring(1).replace(/([ #;?%&,.+*~\':"!^$[\]()=>|\/@])/g, '\\$1')
+            var selector = '#' + _avpvh_prwb_convert_url_into_selector(url.substring(1));
             try{
                 var matching_elements = jQuery(selector).length;
                 if(matching_elements){
@@ -786,7 +810,7 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
  * @private
  */
 function _avpvh_prwb_convert_url_into_selector(url){
-    return url.replace(/([ #;?%&,.+*~\':"!^$[\]()=>|\/@])/g, '\\$1');
+    return url.replace(/([\\ #;?%&,.+*~':"!^$[\]()=>|\/@])/g, '\\$1');
 }
 
 /**
