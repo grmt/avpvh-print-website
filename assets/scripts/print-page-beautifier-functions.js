@@ -602,7 +602,8 @@ function _avpvh_prwb_safe_img_src(raw){
         if((parsed.protocol === 'https:' || parsed.protocol === 'http:') && /^https?:\/\//i.test(parsed.href)){
             return parsed.href;
         }
-    }catch(e){
+    }catch{
+        // Malformed URL: do not apply to image src.
         return '';
     }
     return '';
@@ -754,7 +755,7 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
             .replace('http://', '')
             .replace(avpvh_prwb_pro.domain, '')
             .replace(article_relative_slug,'') // if it's link to its own post, remove all that (e.g. so we can detect anchor links easier)
-            .replace(/%/g, '-');
+            .replaceAll('%', '-');
         // See if it's really an anchor URL.
         if(relative_url[0] === '#'){
             url = relative_url;
@@ -765,11 +766,11 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
         // So, was it a anchor URL?
         if (url[0] === '#') {
             // If so, leave it alone, so long as it points to something.
-            var selector = '#' + _avpvh_prwb_convert_url_into_selector(url.substring(1));
+            const anchor_selector = '#' + _avpvh_prwb_convert_url_into_selector(url.substring(1));
             try{
-                var matching_elements = jQuery(selector).length;
+                const matching_elements = jQuery(anchor_selector).length;
                 if(matching_elements){
-                    internal_hyperlink_callback(a, url, selector);
+                    internal_hyperlink_callback(a, url, anchor_selector);
                     return;
                 }
             } catch(exception){
@@ -810,7 +811,7 @@ function _avpvh_prwb_for_each_hyperlink(internal_hyperlink_callback, external_hy
  * @private
  */
 function _avpvh_prwb_convert_url_into_selector(url){
-    return url.replace(/([\\ #;?%&,.+*~':"!^$[\]()=>|\/@])/g, '\\$1');
+    return url.replace(/([\\ #;?%&,.+*~':"!^$[\]()=>|/@])/g, String.raw`\$1`);
 }
 
 /**
