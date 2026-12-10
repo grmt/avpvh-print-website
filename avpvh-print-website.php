@@ -9,8 +9,8 @@
  * Description: Make printing your blog easy and impressive. For you & your visitors. One post or thousands.
  * Author: grmt, based on Print My Blog by Michael Nelson
  * Author URI: https://github.com/grmt/avpvh-print-website
- * Version: 4.0.3
- * Requires at least: 7.1
+ * Version: 4.0.4
+ * Requires at least: 7.2
  * Requires PHP: 8.4
  * Text Domain: avpvh-print-website
  * Update URI: https://github.com/grmt/avpvh-print-website
@@ -21,7 +21,7 @@ if (! defined('AVPVH_PRWB_MIN_PHP_VER_REQUIRED')) {
     define('AVPVH_PRWB_MIN_PHP_VER_REQUIRED', '8.4.0');
 }
 if (! defined('AVPVH_PRWB_MIN_WP_VER_REQUIRED')) {
-    define('AVPVH_PRWB_MIN_WP_VER_REQUIRED', '7.1');
+    define('AVPVH_PRWB_MIN_WP_VER_REQUIRED', '7.2');
 }
 global $wp_version;
 // make sure another version of PMB isn't installed
@@ -123,7 +123,7 @@ if (defined('AVPVH_PRWB_VERSION')) {
     add_action('admin_notices', 'avpvh_prwb_minimum_wp_version_error', 1, 0);
 } else {
     // it's all good! start bootstraping PMB.
-    define('AVPVH_PRWB_VERSION', '4.0.3');
+    define('AVPVH_PRWB_VERSION', '4.0.4');
     define('AVPVH_PRWB_DIR', wp_normalize_path(__DIR__) . '/');
     define('AVPVH_PRWB_MAIN_FILE', __FILE__);
     define('AVPVH_PRWB_TEMPLATES_DIR', AVPVH_PRWB_DIR . 'templates/');

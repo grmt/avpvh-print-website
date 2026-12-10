@@ -1,13 +1,12 @@
 === AV-PvH Print Website ===
 Contributors: grmt
 Tags: print, PDF, eBook, Word, print button
-Requires at least: 7.1
-Tested up to: 7.1
+Requires at least: 7.2
+Tested up to: 7.2
 Requires PHP: 8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 4.0.3
-
+Stable tag: 4.0.4
 Print WordPress content, or turn it into PDF, ePub and Word documents. For you and your visitors.
 
 == Description ==
@@ -242,6 +241,9 @@ options are the same as when printing out multiple posts simultaneously: you can
 8. Digital PDF using Buurma Whitepaper design. The design adds a background color with a gradient, and a custom logo behind the page number. Designers can use the full power of HTML and CSS in their PDF designs!
 
 == Changelog ==
+= 4.0.4 December 10, 2026 =
+* Requires WordPress 7.2, the current release, and is tested up to it.
+
 = 4.0.3 November 21, 2026 =
 * New: Quick Print can export the selected posts or pages as one Markdown file, or as a ZIP with one Markdown file per item. Files are numbered in the selected order, follow the content options and keep the original image URLs.
 * Fixed: Quick Print no longer hangs on "Initializing" on sites that allow the REST API only for logged-in users.
