@@ -55,19 +55,13 @@ parameters:
 			path: inc/internal_functions.php
 
 		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
-			identifier: argument.type
-			count: 4
-			path: inc/internal_functions.php
-
-		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, string\|false given\.$#'
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
 			path: inc/internal_functions.php
 
 		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: inc/internal_functions.php
@@ -139,7 +133,7 @@ parameters:
 			path: inc/template_functions.php
 
 		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, bool\|string\|WP_Error given\.$#'
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, bool\|string\|WP_Error given\.$#'
 			identifier: argument.type
 			count: 2
 			path: inc/template_functions.php
@@ -157,7 +151,7 @@ parameters:
 			path: inc/template_functions.php
 
 		-
-			message: '#^Parameter \#2 \$array of function array_map expects array, array\|null given\.$#'
+			message: '#^Parameter \#2 \$array of function array_map expects array, list\<string\>\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: inc/template_functions.php
@@ -649,12 +643,6 @@ parameters:
 			path: src/PrintMyBlog/controllers/Ajax.php
 
 		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/PrintMyBlog/controllers/Ajax.php
-
-		-
 			message: '#^Parameter \#2 \$callback of function add_action expects callable\(\)\: mixed, array\{\$this\(Avpvh\\PrintWebsite\\controllers\\Ajax\), string\} given\.$#'
 			identifier: argument.type
 			count: 2
@@ -787,13 +775,13 @@ parameters:
 			path: src/PrintMyBlog/controllers/GutenbergBlock.php
 
 		-
-			message: '#^Call to function is_array\(\) with array\<string, WP_Post_Type\> will always evaluate to true\.$#'
+			message: '#^Call to function is_array\(\) with array\<non\-falsy\-string, WP_Taxonomy\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/PrintMyBlog/controllers/LegacyPrintPage.php
 
 		-
-			message: '#^Call to function is_array\(\) with array\<string, WP_Taxonomy\> will always evaluate to true\.$#'
+			message: '#^Call to function is_array\(\) with array\<string, WP_Post_Type\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/PrintMyBlog/controllers/LegacyPrintPage.php
@@ -925,7 +913,7 @@ parameters:
 			path: src/PrintMyBlog/domain/PrintButtons.php
 
 		-
-			message: '#^Parameter \#1 \$post of function get_post expects int\|numeric\-string\|WP_Post\|null, int\|string given\.$#'
+			message: '#^Parameter \#1 \$post of function get_post expects int\|decimal\-int\-string\|WP_Post\|null, int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/PrintMyBlog/domain/PrintPageUrlGenerator.php
@@ -1015,6 +1003,12 @@ parameters:
 			path: src/PrintMyBlog/entities/ProjectGeneration.php
 
 		-
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int\<1, max\>, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PrintMyBlog/entities/ProjectGeneration.php
+
+		-
 			message: '#^Method Avpvh\\PrintWebsite\\factories\\FileFormatFactory\:\:create\(\) should return Avpvh\\PrintWebsite\\entities\\FileFormat but returns object\.$#'
 			identifier: return.type
 			count: 1
@@ -1093,6 +1087,12 @@ parameters:
 			path: src/PrintMyBlog/orm/entities/Project.php
 
 		-
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int\<1, max\>, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PrintMyBlog/orm/entities/Project.php
+
+		-
 			message: '#^Parameter \#1 \$project_id of method Avpvh\\PrintWebsite\\orm\\managers\\ProjectSectionManager\:\:clearSectionsFor\(\) expects string, int\<0, max\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1105,7 +1105,7 @@ parameters:
 			path: src/PrintMyBlog/orm/entities/Project.php
 
 		-
-			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, ''''\|numeric\-string given\.$#'
+			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, ''''\|decimal\-int\-string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/PrintMyBlog/orm/entities/Project.php
@@ -1168,6 +1168,12 @@ parameters:
 			message: '#^Method Avpvh\\PrintWebsite\\services\\DebugInfo\:\:getDebugInfoString\(\) should return string but returns string\|false\.$#'
 			identifier: return.type
 			count: 1
+			path: src/PrintMyBlog/services/DebugInfo.php
+
+		-
+			message: '#^Parameter \#1 \$metadata of method Avpvh\\PrintWebsite\\services\\DebugInfo\:\:simpifyMetadata\(\) expects array, array\<list\<string\>\>\|false given\.$#'
+			identifier: argument.type
+			count: 2
 			path: src/PrintMyBlog/services/DebugInfo.php
 
 		-
@@ -1459,7 +1465,7 @@ parameters:
 			path: src/PrintMyBlog/system/Capabilities.php
 
 		-
-			message: '#^Parameter \#2 \$args of function register_post_type expects array\{label\?\: string, labels\?\: array\<string\>, description\?\: string, public\?\: bool, hierarchical\?\: bool, exclude_from_search\?\: bool, publicly_queryable\?\: bool, show_ui\?\: bool, \.\.\.\}, array\{labels\: array\{name\: string, singular_name\: string, menu_name\: string, name_admin_bar\: string, add_new\: string, add_new_item\: string, new_item\: string, edit_item\: string, \.\.\.\}, has_archive\: true, public\: true, show_ui\: true, show_in_menu\: ''avpvh\-print\-website…'', rewrite\: array\{slug\: ''avpvh\-print\-website''\}, show_in_rest\: true, supports\: array\{''title'', ''editor'', ''revisions'', ''author'', ''thumbnail'', ''custom\-fields''\}, \.\.\.\} given\.$#'
+			message: '#^Parameter \#2 \$args of function register_post_type expects array\{label\?\: string, labels\?\: array\<string\>, description\?\: string, public\?\: bool, hierarchical\?\: bool, exclude_from_search\?\: bool, publicly_queryable\?\: bool, randomable\?\: bool, \.\.\.\}, array\{labels\: array\{name\: string, singular_name\: string, menu_name\: string, name_admin_bar\: string, add_new\: string, add_new_item\: string, new_item\: string, edit_item\: string, \.\.\.\}, has_archive\: true, public\: true, show_ui\: true, show_in_menu\: ''avpvh\-print\-website…'', rewrite\: array\{slug\: ''avpvh\-print\-website''\}, show_in_rest\: true, supports\: array\{''title'', ''editor'', ''revisions'', ''author'', ''thumbnail'', ''custom\-fields''\}, \.\.\.\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/PrintMyBlog/system/CustomPostTypes.php
@@ -2425,7 +2431,13 @@ parameters:
 			path: src/Twine/orm/entities/PostWrapper.php
 
 		-
-			message: '#^Parameter \#2 \$terms of function wp_set_object_terms expects array\|int\|string, (?:array\<int\<0, max\>, string\>|list\<string\>)\|WP_Error given\.$#'
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int\<1, max\>, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Twine/orm/entities/PostWrapper.php
+
+		-
+			message: '#^Parameter \#2 \$terms of function wp_set_object_terms expects array\|int\|string, list\<string\>\|WP_Error given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Twine/orm/entities/PostWrapper.php
@@ -2467,7 +2479,7 @@ parameters:
 			path: src/Twine/orm/managers/PostWrapperManager.php
 
 		-
-			message: '#^Parameter \#1 \$post of function get_post expects int\|numeric\-string\|WP_Post\|null, int\|string given\.$#'
+			message: '#^Parameter \#1 \$post of function get_post expects int\|decimal\-int\-string\|WP_Post\|null, int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Twine/orm/managers/PostWrapperManager.php
@@ -2559,6 +2571,12 @@ parameters:
 		-
 			message: '#^Instanceof between WP_User and WP_User will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Twine/services/notifications/OneTimeNotificationManager.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function delete_user_meta expects int\<1, max\>, int given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/Twine/services/notifications/OneTimeNotificationManager.php
 
